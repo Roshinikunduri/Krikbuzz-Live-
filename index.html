@@ -1,256 +1,670 @@
 <!DOCTYPE html>
-<html lang= "en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="vireport" content="width=device-width, initial-scale=1.0">
-    <title>krikbuzz Live | Cricket Scores</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krikbuzz Live | Cricket Match Centre</title>
 
-    <style>
-      *{
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        background: #f2f4f7;
-        color: #222;
-      }
-      header {
-        background: #008f50;
-        color: white;
-        padding: 22px 7%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      .logo span {
-        font-size: 28px;
-        font-weight: bold;
-      }
-      .logo span {
-        color: #ffe66d;
-      }
-      nav {
-        background: #006b3c;
-        padding: 15px 7%;
-        display: f;e;
-        gap: 30px;
-        flex-wrap: wrap;
-      }
-      nav a {
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-      }
-      nav a:hover {
-        color: #ffe66d;
-      }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-      .hero {
-        background: linear-gradient(120deg, #003d29, #009b55);
-        color: white;
-        padding: 55px 7%;
-        text-align: center;
-      }
+body {
+    font-family: Arial, sans-serif;
+    background: #080f1d;
+    color: white;
+}
 
-      .hero h1 {
-        font-size: 38px;
-        margin-bottom: 15px;
-      }
+header {
+    background: #111d30;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-      .hero p{
-        font-size: 17px;
-      }
-      .container {
-        padding: 35px 7%;
-      }
-      .section-title {
-        font-size: 25px;
-        margin-bottom: 20px;
-        color: #007b45;
-      }
-      .match-card {
-        background: white;
-        padding: 22px;
-        border-radius: 12px;
-        margin-bottom: 20px;
-        box-shadow: 0 3px 12px #00000012;
-      }
-      .match-card h3 {
-        margin-bottom: 15px;
-      }
+.logo {
+    color: #00e676;
+    font-size: 26px;
+    font-weight: bold;
+}
 
-      .teams {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 18px;
-        font-weight: bold;
+nav {
+    display: flex;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #00e676;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.match-card {
+    background: linear-gradient(135deg, #123c35, #142b42);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.live {
+    color: #00e676;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.teams {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.score {
+    font-size: 38px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.vs {
+    color: #aaa;
+}
+
+.match-info {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+.section {
+    background: #111d30;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.section h2 {
+    color: #00e676;
+    margin-bottom: 18px;
+}
+
+.ball {
+    display: inline-flex;
+    background: #263b53;
+    padding: 12px;
+    margin: 5px;
+    border-radius: 50%;
+    min-width: 40px;
+    justify-content: center;
+}
+
+input, select {
+    width: 100%;
+    background: #263b53;
+    color: white;
+    border: 1px solid #456078;
+    padding: 13px;
+    border-radius: 7px;
+    margin: 10px 0;
+}
+
+button {
+    background: #00c853;
+    color: #06150c;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #00e676;
+}
+
+.chat-box {
+    height: 180px;
+    overflow-y: auto;
+    background: #080f1d;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+}
+
+#commentary p {
+    padding: 12px;
+    border-bottom: 1px solid #263b53;
+}
+
+#leaderboard {
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #999;
+}
+
+.status {
+    color: #00e676;
+    margin-top: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
         gap: 10px;
-        }
-      .score {
-        color: #008f50;
-        margin-top: 12px;
-      }
+    }
 
-      .status {
-        display: inline-block;
-        background: #ffe4e4;
-        color: #de62828;
-        padding: 6px 12px;
-        border-radius: 20px;
-        margin-top: 12px;
+    nav a {
         font-size: 13px;
-      }
+    }
 
-      .upcomimg {
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        margin-bottom: 15px;
-      }
+    .score {
+        font-size: 26px;
+    }
 
-      .news-gird {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-      }
+    .container {
+        padding: 12px;
+    }
+}
+</style>
+</head>
 
-      .news-card {
-        background: white;
-        padding: 22px;
-        border-radius: 12px;
-        box-shadow: 0 3px 12px #00000012;
-      }
-      .news-card h3 {
-        margin-bottom: 10px;
-        color: #007b45;
-      }
-
-      button {
-        background: #008f50;
-        color: white;
-        padding: 12px 22px;
-        border: none;
-        cursor: pointer;
-        margin-top: 15px;
-      }
-
-      button:hover {
-        background: #006b3c;
-      }
-
-      footer {
-        background: #17251e;
-        color: white;
-        text-align: center;
-        padding: 25px;
-        margin-top: 30px;
-      }
-
-      @media(max-width:600px) {
-        .hero h1 {
-          font-size: 28px;
-        }
-
-        header {
-          gap: 12px;
-        }
-        nav {
-          gap: 18px;
-        }
-        .teams {
-          font-size: 15px;
-        }
-      }  
-    </style>   
-  </head>
 <body>
+
 <header>
-  <div class="logo">🏏 KRIK<span>BUZZ</span>LIVE</div>
-  <div>Cricket • Scores • Updates</div>
+    <div class="logo">🏏 Krikbuzz Live</div>
+
+    <nav>
+        <a href="#score">Score</a>
+        <a href="#predictions">Predict</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#chat">Chat</a>
+    </nav>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#live">Live Scores</a>
-  <a href="#upcoming">Upcoming</a>
-  <a href="#news">Cricket News</a>
-</nav>
+<main class="container">
 
-<section class="hero" id="home">
-  <h1>Welcome to Krikbuss Live</h1>
-  <p> Your Cricket Destination for Scores, Matches and News</p>
-</section>
+    <!-- LIVE MATCH SCOREBOARD -->
 
-<div class="container id="Live">
+    <div class="match-card" id="score">
 
-  <h2 class="section-title">🔴 Live Matches</h2>
+        <p class="live">● LIVE MATCH</p>
 
-  <div class="match-card">
-    <h3>International Cricket</h3>
-    <div class="teams">
-      <span>IN India</span>
-      <span>vs</span>
-      <span>AU Australia</span>
+        <h2>India vs Australia</h2>
+
+        <div class="teams">
+
+            <div>
+                <h3>🇮🇳 INDIA</h3>
+                <p class="score" id="scoreValue">0/0</p>
+                <p id="overs">0.0 Overs</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div>
+                <h3>🇦🇺 AUSTRALIA</h3>
+                <p class="score">Yet to Bat</p>
+                <p> </p>
+            </div>
+
+        </div>
+
+        <div class="match-info">
+            <p id="runRate">Run Rate: 0.00</p>
+            <p id="matchStatus">Connecting to live match...</p>
+        </div>
+
     </div>
 
-    <div class="match-card">
-      <h3>T20 Cricket</h3>
-      <div class="teams">
-        <span>PK Pakistan</span>
-        <span>vs</span>
-        <span>Englaand</span>
-      </div>
-      <p class="score">Match score will appear here.</p>
-      <span class="status"> UPDATE SOON</span>
-    </div>
-  </div>
-<div class="container id="upcoming">
-  <h2 class="section-title">📅 Upcoming Matches</h2>
+    <!-- COMMENTARY -->
 
-  <div class="upcoming">
-    <h3>India vs Australia</h3>
-    <p>Match schedule coming soon.</p>
-  </div>
+    <div class="section">
 
-  <div class="upcoming">
-    <h3>England vs Pakistan</h3>
-    <p>Match schedule coming soon.</p>
-  </div>
+        <h2>🏏 Ball-by-Ball Commentary</h2>
 
-</div>
+        <div id="commentary" aria-live="polite">
+            Waiting for match updates...
+        </div>
 
-<div class="container" id="news">
-  <h2 class="section-title">📰 Cricket News</h2>
-  <div class= news-grid">
+        <h3 style="margin-top:20px">Recent Balls</h3>
 
-    <div class="news-card">
-      <h3>International Cricket</h3>
-      <p>Latest international cricket updates will appear here.</p>
+        <div id="recentBalls"></div>
+
     </div>
 
-    <div class="news-card">
-      <h3>IPL Updates</h3>
-      <p>Get the latest IPL news and team updates.</p>
+    <!-- PREDICTIONS -->
+
+    <div class="section" id="predictions">
+
+        <h2>🎯 Predict Next Over</h2>
+
+        <p>Predict how many runs India will score in the next over.</p>
+
+        <select id="predictionBucket">
+            <option value="0-5">0 - 5 Runs</option>
+            <option value="6-10">6 - 10 Runs</option>
+            <option value="11+">11+ Runs</option>
+        </select>
+
+        <button onclick="submitPrediction()">
+            Submit Prediction
+        </button>
+
+        <p id="predictionMessage" aria-live="polite"></p>
+
     </div>
 
-    <div class "news-card">
-      <h3>Player Updates</h3>
-      <p>Stay updated with favourite cricket players.</p>
+    <!-- LEADERBOARD -->
+
+    <div class="section" id="leaderboard">
+
+        <h2>🏆 Fan Leaderboard</h2>
+
+        <div id="leaderboardData">
+            Loading leaderboard...
+        </div>
+
     </div>
-  </div>
-</div>
+
+    <!-- FAN CHAT -->
+
+    <div class="section" id="chat">
+
+        <h2>💬 Fan Chat</h2>
+
+        <div class="chat-box" id="chatMessages" aria-live="polite">
+            Welcome to Krikbuzz Live!
+        </div>
+
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Share your thoughts..."
+            aria-label="Chat message"
+        >
+
+        <button onclick="sendChat()">Send Message</button>
+
+    </div>
+
+    <!-- ASK THE MATCH -->
+
+    <div class="section">
+
+        <h2>🤖 Ask the Match</h2>
+
+        <p>Ask anything about the live match.</p>
+
+        <input
+            type="text"
+            id="question"
+            placeholder="Who is the top scorer?"
+            aria-label="Ask a match question"
+        >
+
+        <button onclick="askMatch()">Ask AI</button>
+
+        <p id="answer" aria-live="polite"></p>
+
+    </div>
+
+</main>
+
 <footer>
-  <h3>🏏 KRIKBUZZ LIVE</h3>
-  <p>All Cricket Updates in one Place</p>
-  <p>© 2026 Krikbuzz Live</p>
+    © 2026 Krikbuzz Live | Every Ball. Every Fan.
 </footer>
 
 <script>
-  console.log("Welcome to Krikbuzz Live!");
+
+const API = "/api";
+
+let lastSeq = 0;
+let socket = null;
+let balls = [];
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+// LOAD MATCH DATA
+
+async function loadMatch() {
+
+    try {
+
+        const response = await fetch(
+            `${API}/matches/demo/balls?since=${lastSeq}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Match loading failed");
+        }
+
+        const data = await response.json();
+
+        data.balls.forEach(updateBall);
+
+        connectSocket();
+
+    } catch (error) {
+
+        document.getElementById("matchStatus").textContent =
+            "Waiting for server...";
+
+        setTimeout(loadMatch, 3000);
+
+    }
+
+}
+
+// WEBSOCKET CONNECTION
+
+function connectSocket() {
+
+    if (socket) {
+        socket.close();
+    }
+
+    const protocol =
+        location.protocol === "https:" ? "wss:" : "ws:";
+
+    socket = new WebSocket(
+        `${protocol}//${location.host}/ws?matchId=demo&since=${lastSeq}`
+    );
+
+    socket.onopen = function() {
+
+        document.getElementById("matchStatus").textContent =
+            "● LIVE - Connected";
+
+    };
+
+    socket.onmessage = function(event) {
+
+        try {
+
+            const message = JSON.parse(event.data);
+
+            if (message.type === "ball") {
+                updateBall(message);
+            }
+
+        } catch (error) {
+
+            console.error("Invalid message", error);
+
+        }
+
+    };
+
+    socket.onclose = function() {
+
+        document.getElementById("matchStatus").textContent =
+            "Reconnecting...";
+
+        setTimeout(connectSocket, 2000);
+
+    };
+
+}
+
+// UPDATE SCOREBOARD
+
+function updateBall(ball) {
+
+    if (!Number.isInteger(ball.seq) || ball.seq <= lastSeq) {
+        return;
+    }
+
+    lastSeq = ball.seq;
+
+    balls.push(ball);
+
+    const totalRuns = balls.reduce(
+        (sum, b) => sum + Number(b.totalRuns ?? b.runs ?? 0),
+        0
+    );
+
+    const totalWickets = balls.reduce(
+        (sum, b) => sum + Number(b.wicket ? 1 : (b.wickets ?? 0)),
+        0
+    );
+
+    const legalBalls = balls.filter(
+        b => b.legal !== false
+    ).length;
+
+    const overs = Math.floor(legalBalls / 6);
+    const remainingBalls = legalBalls % 6;
+
+    document.getElementById("scoreValue").textContent =
+        `${totalRuns}/${totalWickets}`;
+
+    document.getElementById("overs").textContent =
+        `${overs}.${remainingBalls} Overs`;
+
+    const runRate = legalBalls > 0
+        ? (totalRuns / (legalBalls / 6)).toFixed(2)
+        : "0.00";
+
+    document.getElementById("runRate").textContent =
+        `Run Rate: ${runRate}`;
+
+    // COMMENTARY
+
+    const commentary = document.getElementById("commentary");
+
+    const item = document.createElement("p");
+
+    item.textContent =
+        ball.commentary || `Ball ${ball.seq}: ${ball.runs ?? 0} runs`;
+
+    commentary.prepend(item);
+
+    // RECENT BALLS
+
+    const recent = document.getElementById("recentBalls");
+
+    const bubble = document.createElement("span");
+
+    bubble.className = "ball";
+
+    bubble.textContent = ball.wicket
+        ? "W"
+        : (ball.totalRuns ?? ball.runs ?? 0);
+
+    recent.prepend(bubble);
+
+    while (recent.children.length > 12) {
+        recent.lastChild.remove();
+    }
+
+}
+
+// SUBMIT PREDICTION
+
+async function submitPrediction() {
+
+    if (!getToken()) {
+        document.getElementById("predictionMessage").textContent =
+            "Please login first.";
+        return;
+    }
+
+    const bucket =
+        document.getElementById("predictionBucket").value;
+
+    const legalBalls = balls.filter(
+        b => b.legal !== false
+    ).length;
+
+    const over = Math.floor(legalBalls / 6) + 1;
+
+    try {
+
+        const response = await fetch(
+            `${API}/matches/demo/predictions`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${getToken()}`
+                },
+
+                body: JSON.stringify({
+                    innings: 1,
+                    over,
+                    bucket
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        document.getElementById("predictionMessage").textContent =
+            data.message || data.error || "Prediction submitted.";
+
+    } catch (error) {
+
+        document.getElementById("predictionMessage").textContent =
+            "Unable to submit prediction.";
+
+    }
+
+}
+
+// SEND CHAT MESSAGE
+
+async function sendChat() {
+
+    if (!getToken()) {
+        alert("Please login first.");
+        return;
+    }
+
+    const input = document.getElementById("chatInput");
+
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    try {
+
+        const response = await fetch(
+            `${API}/matches/demo/chat`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${getToken()}`
+                },
+
+                body: JSON.stringify({ text })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Message failed");
+        }
+
+        const message = document.createElement("p");
+
+        message.textContent = data.message?.text || text;
+
+        document.getElementById("chatMessages").append(message);
+
+        input.value = "";
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+// ASK THE MATCH AI
+
+async function askMatch() {
+
+    if (!getToken()) {
+        document.getElementById("answer").textContent =
+            "Please login first.";
+        return;
+    }
+
+    const question =
+        document.getElementById("question").value.trim();
+
+    if (!question) return;
+
+    const answer = document.getElementById("answer");
+
+    answer.textContent = "Thinking...";
+
+    try {
+
+        const response = await fetch(
+            `${API}/matches/demo/ask`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${getToken()}`
+                },
+
+                body: JSON.stringify({ question })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Request failed");
+        }
+
+        answer.textContent = data.answer;
+
+    } catch (error) {
+
+        answer.textContent = error.message;
+
+    }
+
+}
+
 </script>
+
 </body>
 </html>
