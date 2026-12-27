@@ -391,13 +391,9 @@ function connectSocket() {
         socket.close();
     }
 
-    const protocol =
-        location.protocol === "https:" ? "wss:" : "ws:";
-
     socket = new WebSocket(
-        `${protocol}//${location.host}/ws?matchId=demo&since=${lastSeq}`
-    );
-
+    `wss://krikbuzz-live-2lhq.onrender.com/ws?matchId=demo&since=${lastSeq}`
+);
     socket.onopen = function() {
 
         document.getElementById("matchStatus").textContent =
