@@ -437,28 +437,18 @@ function connectSocket() {
 // UPDATE SCOREBOARD
 
 function updateBall(ball) {
-
-    if (!Number.isInteger(ball.seq) || ball.seq <= lastSeq) {
-        return;
-    }
+    if (!Number.isInteger(ball.seq) || ball.seq <= lastSeq) return;
 
     lastSeq = ball.seq;
-
     balls.push(ball);
 
-    const totalRuns = balls.reduce(
-        (sum, b) => sum + Number(b.totalRuns ?? b.runs ?? 0),
-        0
-    );
+    const getRuns = b => Number(b.total_runs ?? b.totalRuns ?? b.runs ?? 0);
+    const getWicket = b => Number(b.wicket ?? b.wickets ?? 0);
+    const isLegal = b => Number(b.legal ?? 1) === 1;
 
-    const totalWickets = balls.reduce(
-        (sum, b) => sum + Number(b.wicket ? 1 : (b.wickets ?? 0)),
-        0
-    );
-
-    const legalBalls = balls.filter(
-        b => b.legal !== false
-    ).length;
+    const totalRuns = balls.reduce((sum, b) => sum + getRuns(b), 0);
+    const totalWickets = balls.reduce((sum, b) => sum + getWicket(b), 0);
+    const legalBalls = balls.filter(isLegal).length;
 
     const overs = Math.floor(legalBalls / 6);
     const remainingBalls = legalBalls % 6;
@@ -476,35 +466,20 @@ function updateBall(ball) {
     document.getElementById("runRate").textContent =
         `Run Rate: ${runRate}`;
 
-    // COMMENTARY
-
     const commentary = document.getElementById("commentary");
-
     const item = document.createElement("p");
-
-    item.textContent =
-        ball.commentary || `Ball ${ball.seq}: ${ball.runs ?? 0} runs`;
-
+    item.textContent = ball.commentary || `Ball ${ball.seq}: ${getRuns(ball)} runs`;
     commentary.prepend(item);
 
-    // RECENT BALLS
-
     const recent = document.getElementById("recentBalls");
-
     const bubble = document.createElement("span");
-
     bubble.className = "ball";
-
-    bubble.textContent = ball.wicket
-        ? "W"
-        : (ball.totalRuns ?? ball.runs ?? 0);
-
+    bubble.textContent = getWicket(ball) ? "W" : getRuns(ball);
     recent.prepend(bubble);
 
     while (recent.children.length > 12) {
         recent.lastChild.remove();
     }
-
 }
 
 // SUBMIT PREDICTION
