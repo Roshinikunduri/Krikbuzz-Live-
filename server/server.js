@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 const Database = require("better-sqlite3");
 const WebSocket = require("ws");
 const http = require("http");
+const path = require("path");
 require("dotenv").config();
 
 const app = express();
@@ -13,6 +14,9 @@ const wss = new WebSocket.Server({ noServer: true });
 
 app.use(cors());
 app.use(express.json());
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "index.html"));
+});
 
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || "change-this-secret-before-deployment";
