@@ -665,6 +665,73 @@ async function askMatch() {
 }
 
 </script>
+<!-- LOGIN AND SIGNUP -->
+<div id="authBox" style="background:#172033;color:white;padding:20px;border-radius:12px;margin:20px auto;max-width:400px;">
+  <h2>Welcome to Krikbuzz Live 🏏</h2>
 
+  <input id="authName" placeholder="Your Name"
+    style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
+
+  <input id="authEmail" type="email" placeholder="Email"
+    style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
+
+  <input id="authPassword" type="password" placeholder="Password"
+    style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box;">
+
+  <button onclick="signupUser()" style="padding:12px;margin:5px;background:#16a34a;color:white;border:0;border-radius:6px;">
+    Sign Up
+  </button>
+
+  <button onclick="loginUser()" style="padding:12px;margin:5px;background:#2563eb;color:white;border:0;border-radius:6px;">
+    Login
+  </button>
+
+  <p id="authMessage"></p>
+</div>
+
+<script>
+const AUTH_API = "/api";
+
+async function signupUser() {
+  const name = document.getElementById("authName").value;
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+
+  await authRequest("/auth/signup", { name, email, password });
+}
+
+async function loginUser() {
+  const email = document.getElementById("authEmail").value;
+  const password = document.getElementById("authPassword").value;
+
+  await authRequest("/auth/login", { email, password });
+}
+
+async function authRequest(endpoint, data) {
+  const message = document.getElementById("authMessage");
+  message.textContent = "Please wait...";
+
+  try {
+    const response = await fetch(AUTH_API + endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Something went wrong");
+    }
+
+    localStorage.setItem("token", result.token);
+    localStorage.setItem("user", JSON.stringify(result.user));
+
+    message.textContent = "Login successful! Welcome " + result.user.name;
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+        </script>
 </body>
 </html>
